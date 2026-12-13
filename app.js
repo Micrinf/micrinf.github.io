@@ -19,6 +19,14 @@
       'metric.ctx': 'Live context resize · 288K in memory · 1M with SSD (opt-in)',
       'shot.title': 'Chat in the Mac app',
       'shot.desc': 'Talk to the model right in the app, with the speed of every reply',
+      'shot.tab.chat': 'Chat',
+      'shot.tab.cc': 'Claude Code',
+      'shot.tab.zed': 'Zed',
+      'shot.tab.menubar': 'Menu bar',
+      'shot.cc.title': 'Claude Code',
+      'shot.cc.desc': 'One click in Settings › Connect other apps and Claude Code runs on the local model',
+      'shot.zed.title': 'Zed',
+      'shot.zed.desc': 'Use the Micrinf model in Zed\u2019s agent panel',
       'shot.mb.title': 'Menu bar control',
       'shot.mb.desc': 'Server state, context and memory footprint at a glance while you work',
       'shot.stats': 'The new v0.3.0 speed line (example from the docs): total time, thinking time, prompt speed (average, ~fastest chunk) and generation speed, measured by the server for every reply.',
@@ -166,6 +174,19 @@
     document.getElementById('theme-btn').textContent = theme === 'dark' ? '☀' : '☾';
     try { localStorage.setItem('micrinf_site_theme', theme); } catch (_) {}
   }
+
+  // Screenshot tabs
+  document.querySelectorAll('[data-shot]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.shot;
+      document.querySelectorAll('[data-shot]').forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      document.querySelectorAll('[data-shot-panel]').forEach((p) => { p.hidden = p.dataset.shotPanel !== k; });
+    });
+  });
 
   // Benchmark tabs
   document.querySelectorAll('[data-bench]').forEach((btn) => {

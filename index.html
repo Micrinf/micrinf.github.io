@@ -79,23 +79,51 @@
       </div>
     </section>
 
-    <!-- Showcase (chat screenshot, menu bar screenshot + real v0.3.0 speed line) -->
+    <!-- Showcase (screenshots: chat, Claude Code, Zed, menu bar + the v0.3.0 speed line) -->
     <section class="showcase">
       <div class="wrap">
+        <div class="tabs" role="tablist" aria-label="Screenshots">
+          <button class="tab active" role="tab" aria-selected="true" data-shot="chat" data-i18n="shot.tab.chat">채팅</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="cc" data-i18n="shot.tab.cc">Claude Code</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="zed" data-i18n="shot.tab.zed">Zed</button>
+          <button class="tab" role="tab" aria-selected="false" data-shot="menubar" data-i18n="shot.tab.menubar">메뉴 막대</button>
+        </div>
         <div class="shot-stage">
-          <div class="shot-caption">
-            <strong data-i18n="shot.title">Mac 앱 채팅</strong>
-            <span data-i18n="shot.desc">앱에서 바로 대화하고, 답변마다 속도를 확인합니다</span>
+          <div class="shot-panel" data-shot-panel="chat">
+            <div class="shot-caption">
+              <strong data-i18n="shot.title">Mac 앱 채팅</strong>
+              <span data-i18n="shot.desc">앱에서 바로 대화하고, 답변마다 속도를 확인합니다</span>
+            </div>
+            <div class="shot-img-wrap">
+              <img src="assets/screenshots/chat.png" alt="Micrinf 앱 채팅 화면" loading="eager">
+            </div>
           </div>
-          <div class="shot-img-wrap">
-            <img src="assets/screenshots/chat.png" alt="Micrinf 앱 채팅 화면" loading="eager">
+          <div class="shot-panel" data-shot-panel="cc" hidden>
+            <div class="shot-caption">
+              <strong data-i18n="shot.cc.title">Claude Code 연결</strong>
+              <span data-i18n="shot.cc.desc">설정 › 다른 앱 연결에서 한 번 누르면 Claude Code가 로컬 모델로 동작합니다</span>
+            </div>
+            <div class="shot-img-wrap">
+              <img src="assets/screenshots/claude-code.png" alt="Claude Code에서 Micrinf 사용" loading="lazy">
+            </div>
           </div>
-          <div class="shot-caption" style="margin-top:18px">
-            <strong data-i18n="shot.mb.title">메뉴 막대 컨트롤</strong>
-            <span data-i18n="shot.mb.desc">서버 상태, 현재 문맥, 메모리 점유를 작업 중에도 한눈에 확인</span>
+          <div class="shot-panel" data-shot-panel="zed" hidden>
+            <div class="shot-caption">
+              <strong data-i18n="shot.zed.title">Zed 연결</strong>
+              <span data-i18n="shot.zed.desc">Zed의 에이전트 패널에서 Micrinf 모델을 그대로 사용합니다</span>
+            </div>
+            <div class="shot-img-wrap">
+              <img src="assets/screenshots/zed.png" alt="Zed에서 Micrinf 사용" loading="lazy">
+            </div>
           </div>
-          <div class="shot-img-wrap compact">
-            <img src="assets/screenshots/menubar.png" alt="Micrinf 메뉴 막대 메뉴" loading="lazy">
+          <div class="shot-panel" data-shot-panel="menubar" hidden>
+            <div class="shot-caption">
+              <strong data-i18n="shot.mb.title">메뉴 막대 컨트롤</strong>
+              <span data-i18n="shot.mb.desc">서버 상태, 현재 문맥, 메모리 점유를 작업 중에도 한눈에 확인</span>
+            </div>
+            <div class="shot-img-wrap compact">
+              <img src="assets/screenshots/menubar.png" alt="Micrinf 메뉴 막대 메뉴" loading="lazy">
+            </div>
           </div>
         </div>
         <div class="code-block" style="margin-top:18px">
