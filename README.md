@@ -1,6 +1,6 @@
 # Micrinf Website
 
-Zero-build static landing page for [Micrinf](https://github.com/Micrinf/micrinf) (v0.3.0).
+Zero-build static landing page for [Micrinf](https://github.com/Micrinf/micrinf) (v0.3.3).
 
 ## Local Preview
 
